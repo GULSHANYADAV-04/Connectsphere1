@@ -1,6 +1,9 @@
 import express from "express";
 import {createServer} from "node:http";
 
+import dotenv from "dotenv";
+dotenv.config();
+
 import { Server } from "socket.io";
 
 import mongoose from "mongoose";
@@ -22,7 +25,7 @@ app.use("/api/v1/users",userRoutes);
 
  const start = async()=>{
 app.set("mongo_user")
-    const connectionDb = await mongoose.connect("mongodb+srv://gulshanya9837_db_user:TPr5DoX0XR1rBYPg@cluster0.sgm7ght.mongodb.net/ConnectSphere?retryWrites=true&w=majority")
+    const connectionDb = await mongoose.connect(process.env.MONGO_URI);
 
     console.log(`mongo connect db host: ${connectionDb.connection.host}`)
     server.listen(app.get("port"),()=>{
