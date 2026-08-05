@@ -24,11 +24,7 @@ export default function MeetingJoinCard({
         if ( !meetingCode) return;
         await onJoin(meetingCode);
 
-        navigate(`/$ {
-                meetingCode
-            }
-
-            `);
+       navigate(`/${meetingCode}`);
     }
 
     ;

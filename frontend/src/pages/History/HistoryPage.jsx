@@ -54,11 +54,11 @@ function HistoryPage() {
 
         <section className="history-list"> {
             meetings.length ? meetings.map((meeting, index) => <article key={
-                `$ {
+                `${
                     meeting.meetingCode
                 }
 
-                -$ {
+                -${
                     index
                 }
 
@@ -78,7 +78,7 @@ function HistoryPage() {
                 }
 
                     </p></div><Link className="button button-secondary" to={
-                        `/$ {
+                        `/${
                     meeting.meetingCode
                 }
 

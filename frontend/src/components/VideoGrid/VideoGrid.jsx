@@ -22,11 +22,11 @@ const VideoTile=memo(function VideoTile({
     , [stream, targetRef]);
 
   return <article className= {
-    `video-tile $ {
+    `video-tile ${
       featured ? 'video-tile--featured' : ''
     }
 
-    $ {
+    ${
       cameraOff ? 'video-tile--camera-off' : ''
     }
 
@@ -124,7 +124,7 @@ export default function VideoGrid({
         }
 
         label= {
-          `Participant $ {
+          `Participant ${
             index + 1
           }
 
@@ -163,7 +163,7 @@ export default function VideoGrid({
       }
 
       label= {
-        `Participant $ {
+        `Participant ${
           index + 1
         }
 

@@ -35,7 +35,7 @@ export default function ChatPanel({
     ;
 
   return <aside className={
-    `chat-panel $ {
+    `chat-panel ${
     open ? 'chat-panel--open': ''
   }
 
@@ -52,11 +52,11 @@ export default function ChatPanel({
 
   ><CloseIcon /></button></header><div className="chat-panel__messages"> {
     messages.length ? messages.map((message, index) => <article key={
-      `$ {
+      `${
         message.time
       }
 
-      -$ {
+      -${
         index
       }
 

@@ -13,7 +13,7 @@ function Control({
 
 }) {
     return <button className= {
-        `meeting-control $ {
+        `meeting-control ${
             active ? 'meeting-control--active': ''
         }
 
