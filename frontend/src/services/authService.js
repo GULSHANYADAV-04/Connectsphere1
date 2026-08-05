@@ -1,8 +1,8 @@
 import axios from 'axios';
 import httpStatus from 'http-status';
 
-const client=axios.create({
-  baseURL: 'http://localhost:8000/api/v1/users'
+const client = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
 export async function registerUser(name, username, password) {
