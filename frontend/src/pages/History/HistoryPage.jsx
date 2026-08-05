@@ -4,26 +4,26 @@ import {
     useState
 }
 
-from 'react';
+    from 'react';
 
 import {
     Link
 }
 
-from 'react-router-dom';
+    from 'react-router-dom';
 import AppHeader from '../../components/AppHeader/AppHeader';
 
 import {
     AuthContext
 }
 
-from '../../contexts/AuthContext';
+    from '../../Contexts/Authcontext';
 
 import {
     formatDate
 }
 
-from '../../utils/formatDate';
+    from '../../utils/formatDate';
 import withAuth from '../../utils/withAuth';
 import './HistoryPage.css';
 
@@ -32,15 +32,15 @@ function HistoryPage() {
         getHistoryOfUser
     }
 
-    =useContext(AuthContext);
+        = useContext(AuthContext);
     const [meetings,
-    setMeetings]=useState([]);
+        setMeetings] = useState([]);
     const [error,
-    setError]=useState('');
+        setError] = useState('');
 
-    useEffect(()=> {
-            getHistoryOfUser().then(setMeetings).catch(()=> setError('Could not load your meeting history.'));
-        }
+    useEffect(() => {
+        getHistoryOfUser().then(setMeetings).catch(() => setError('Could not load your meeting history.'));
+    }
 
         , [getHistoryOfUser]);
 
@@ -52,8 +52,8 @@ function HistoryPage() {
         </p>
     }
 
-    <section className="history-list"> {
-        meetings.length ? meetings.map((meeting, index)=> <article key= {
+        <section className="history-list"> {
+            meetings.length ? meetings.map((meeting, index) => <article key={
                 `$ {
                     meeting.meetingCode
                 }
@@ -69,26 +69,26 @@ function HistoryPage() {
                 String(index + 1).padStart(2, '0')
             }
 
-            </div><div><h2> {
-                meeting.meetingCode
-            }
+                </div><div><h2> {
+                    meeting.meetingCode
+                }
 
-            </h2><p>Joined on {
-                formatDate(meeting.date)
-            }
+                </h2><p>Joined on {
+                    formatDate(meeting.date)
+                }
 
-            </p></div><Link className="button button-secondary" to= {
-                `/$ {
+                    </p></div><Link className="button button-secondary" to={
+                        `/$ {
                     meeting.meetingCode
                 }
 
                 `
-            }
+                    }
 
-            >Rejoin</Link></article>) : !error && <div className="empty-state">No meetings found yet.</div>
-    }
+                    >Rejoin</Link></article>) : !error && <div className="empty-state">No meetings found yet.</div>
+        }
 
-    </section></main></div>;
+        </section></main></div>;
 }
 
 export default withAuth(HistoryPage);
