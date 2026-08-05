@@ -1,0 +1,93 @@
+.meeting-page {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    background: #07101c
+}
+
+.meeting-page__header {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 22px;
+    background: linear-gradient(#07101cad, transparent);
+    pointer-events: none
+}
+
+.meeting-page__header>div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+.meeting-page__header strong {
+    font-size: .92rem
+}
+
+.meeting-page__header span {
+    color: #bdcae0;
+    font-size: .74rem
+}
+
+.meeting-page__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.meeting-page__timer,
+.meeting-page__participants,
+.meeting-page__live {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #0b172abf
+}
+
+.meeting-page__live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55d1a3;
+    box-shadow: 0 0 0 4px #55d1a32e
+}
+
+@media(min-width:561px) {
+    .meeting-page--chat-open .video-grid {
+        width: calc(100% - 380px)
+    }
+
+    .meeting-page--chat-open .screen-share-layout {
+        width: calc(100% - 380px);
+        grid-template-columns: minmax(0, 1fr) 210px
+    }
+
+    .meeting-page--chat-open .meeting-toolbar {
+        left: calc((100% - 380px)/2)
+    }
+}
+
+@media(max-width:500px) {
+    .meeting-page__header {
+        padding: 13px
+    }
+
+    .meeting-page__header strong {
+        font-size: .82rem
+    }
+
+    .meeting-page__participants {
+        display: none
+    }
+
+    .meeting-page__timer {
+        font-variant-numeric: tabular-nums
+    }
+}

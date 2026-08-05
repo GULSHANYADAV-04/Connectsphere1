@@ -1,0 +1,130 @@
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg)
+}
+
+.auth-page__intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 44px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #142f56, #0b1729 62%)
+}
+
+.auth-page__intro>div:not(.auth-orb) {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin-bottom: 14vh
+}
+
+.auth-page__intro h1 {
+    margin: 12px 0;
+    font-size: clamp(3rem, 5vw, 5.4rem);
+    letter-spacing: -.06em;
+    line-height: .96
+}
+
+.auth-page__intro p:not(.eyebrow) {
+    color: #c1d0e8;
+    font-size: 1.12rem;
+    line-height: 1.7
+}
+
+.auth-orb {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    right: -160px;
+    bottom: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #91b0ff, #3b5ec9 42%, transparent 68%);
+    filter: blur(4px);
+    opacity: .72
+}
+
+.auth-page__form-wrap {
+    display: grid;
+    place-items: center;
+    padding: 30px
+}
+
+.auth-form {
+    width: min(390px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 17px
+}
+
+.auth-form h2 {
+    margin: 0;
+    font-size: 1.85rem;
+    letter-spacing: -.04em
+}
+
+.auth-form__sub {
+    margin: -8px 0 8px;
+    color: var(--muted);
+    line-height: 1.5
+}
+
+.auth-form__submit {
+    width: 100%;
+    margin-top: 5px
+}
+
+.auth-form__submit:disabled {
+    opacity: .7;
+    cursor: wait
+}
+
+.auth-form__switch {
+    color: var(--muted);
+    font-size: .9rem;
+    text-align: center
+}
+
+.auth-form__switch button {
+    border: 0;
+    background: transparent;
+    color: #91afff;
+    font-weight: 700;
+    padding: 0
+}
+
+.auth-form__notice {
+    margin: 0;
+    color: var(--success);
+    font-size: .9rem
+}
+
+@media(max-width:760px) {
+    .auth-page {
+        grid-template-columns: 1fr
+    }
+
+    .auth-page__intro {
+        min-height: 205px;
+        padding: 27px
+    }
+
+    .auth-page__intro>div:not(.auth-orb) {
+        margin: 40px 0 0
+    }
+
+    .auth-page__intro h1 {
+        font-size: 2.6rem
+    }
+
+    .auth-page__intro p:not(.eyebrow) {
+        display: none
+    }
+
+    .auth-page__form-wrap {
+        padding: 44px 28px
+    }
+}

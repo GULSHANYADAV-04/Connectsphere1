@@ -1,0 +1,224 @@
+.landing {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, #060d1aee 0%, #09192ddd 46%, #10284bc9 100%), url('/background.png') center/cover fixed
+}
+
+.landing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 76% 30%, #4e86ff30, transparent 29%), radial-gradient(circle at 15% 85%, #10b6a52b, transparent 27%)
+}
+
+.landing>* {
+    position: relative;
+    z-index: 1
+}
+
+.landing__hero {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 64px;
+    padding-block: 72px
+}
+
+.landing__copy h1 {
+    max-width: 680px;
+    margin: 12px 0 20px;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: .99;
+    letter-spacing: -.065em
+}
+
+.landing__copy h1 em {
+    color: #8eadff;
+    font-style: normal
+}
+
+.landing__lede {
+    max-width: 540px;
+    color: #c0cee1;
+    font-size: 1.1rem;
+    line-height: 1.7
+}
+
+.landing__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px
+}
+
+.landing__note {
+    color: #b4c6df;
+    font-size: .8rem;
+    margin-top: 15px
+}
+
+.meeting-window {
+    padding: 13px;
+    border: 1px solid #b4cbff40;
+    border-radius: 25px;
+    background: #10233be6;
+    box-shadow: 0 32px 80px #010713a6, 0 0 0 12px #759bff12;
+    backdrop-filter: blur(15px);
+    transform: rotate(3deg)
+}
+
+.meeting-window__bar {
+    display: flex;
+    gap: 5px;
+    padding: 4px 3px 12px
+}
+
+.meeting-window__bar span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6d83a1
+}
+
+.meeting-window__stage {
+    min-height: 310px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px
+}
+
+.person {
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6d5496, #223f6f)
+}
+
+.person--one {
+    grid-row: span 2;
+    background: linear-gradient(135deg, #b66883, #593554)
+}
+
+.person--two {
+    background: linear-gradient(135deg, #316a81, #31445f)
+}
+
+.person--three {
+    background: linear-gradient(135deg, #847a45, #473e2e)
+}
+
+.person--four {
+    display: none
+}
+
+.meeting-window__controls {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 0 3px
+}
+
+.meeting-window__controls i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f2f5ff1a
+}
+
+.meeting-window__controls i:nth-child(2) {
+    background: #ee6378
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-bottom: 86px
+}
+
+.feature-card {
+    padding: 27px;
+    border: 1px solid #c1d7ff21;
+    border-radius: var(--radius-md);
+    background: #07111ab8;
+    box-shadow: 0 16px 42px #02081445;
+    backdrop-filter: blur(12px);
+    transition: .25s
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    background: #102848df;
+    border-color: #7da9ff4d
+}
+
+.feature-card span {
+    color: #9dc0ff;
+    font-size: .8rem;
+    font-weight: 800
+}
+
+.feature-card h2 {
+    margin: 16px 0 8px;
+    font-size: 1.1rem
+}
+
+.feature-card p {
+    margin: 0;
+    color: #b6c5d9;
+    line-height: 1.55
+}
+
+.landing__footer {
+    border-top: 1px solid #c1d7ff20;
+    padding-block: 24px;
+    color: #aec1da;
+    font-size: .85rem;
+    display: flex;
+    justify-content: space-between
+}
+
+@media(max-width:800px) {
+    .landing {
+        background-attachment: scroll
+    }
+
+    .landing__hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding-block: 56px 76px;
+        gap: 46px
+    }
+
+    .landing__visual {
+        max-width: 520px;
+        margin: auto;
+        width: 82%
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr
+    }
+
+    .landing__footer span {
+        display: none
+    }
+}
+
+@media(max-width:440px) {
+    .landing__actions {
+        flex-direction: column
+    }
+
+    .landing__copy h1 {
+        font-size: 3.2rem
+    }
+
+    .meeting-window__stage {
+        min-height: 220px
+    }
+}

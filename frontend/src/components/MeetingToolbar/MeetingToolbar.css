@@ -1,0 +1,85 @@
+.meeting-toolbar {
+    position: absolute;
+    z-index: 4;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px;
+    border: 1px solid #d8e6ff22;
+    border-radius: 18px;
+    background: #142036e6;
+    box-shadow: 0 14px 36px #0008;
+    backdrop-filter: blur(16px)
+}
+
+.meeting-control {
+    position: relative;
+    width: 49px;
+    height: 49px;
+    border: 0;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: #ffffff10;
+    color: #fff;
+    transition: .2s
+}
+
+.meeting-control:hover {
+    background: #ffffff22
+}
+
+.meeting-control svg {
+    font-size: 1.35rem
+}
+
+.meeting-control span {
+    position: absolute;
+    bottom: -31px;
+    white-space: nowrap;
+    color: #becce0;
+    font-size: .68rem;
+    opacity: 0;
+    transition: .15s;
+    pointer-events: none
+}
+
+.meeting-control:hover span {
+    opacity: 1
+}
+
+.meeting-control--active:last-child {
+    background: var(--danger)
+}
+
+.meeting-control b {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 17px;
+    padding: 2px 4px;
+    border-radius: 10px;
+    color: white;
+    background: var(--danger);
+    font-size: .62rem
+}
+
+@media(max-width:500px) {
+    .meeting-toolbar {
+        bottom: 12px;
+        gap: 5px;
+        padding: 7px
+    }
+
+    .meeting-control {
+        width: 43px;
+        height: 43px
+    }
+
+    .meeting-control:nth-child(3) {
+        display: none
+    }
+}
