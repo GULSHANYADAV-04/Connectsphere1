@@ -16,7 +16,7 @@ import {
     AuthContext
 }
 
-    from '../../Contexts/Authcontext';
+    from '../../Contexts/AuthContext';
 import withAuth from '../../utils/withAuth';
 import './DashboardPage.css';
 

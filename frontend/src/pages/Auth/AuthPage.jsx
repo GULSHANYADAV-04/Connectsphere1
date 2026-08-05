@@ -9,7 +9,7 @@ import {
   AuthContext
 }
 
-  from '../../Contexts/Authcontext';
+  from '../../Contexts/AuthContext';
 import Brand from '../../components/Brand/Brand';
 import './AuthPage.css';
 

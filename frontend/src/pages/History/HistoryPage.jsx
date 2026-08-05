@@ -17,7 +17,7 @@ import {
     AuthContext
 }
 
-    from '../../Contexts/Authcontext';
+    from '../../Contexts/AuthContext';
 
 import {
     formatDate
