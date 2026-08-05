@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider } from './Contexts/AuthContext';
 import './styles/global.css';
 
 const LandingPage = lazy(() => import('./pages/Landing/LandingPage'));
