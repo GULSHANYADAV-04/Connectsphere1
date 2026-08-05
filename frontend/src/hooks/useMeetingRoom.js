@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import io from "socket.io-client";
 
-const SERVER_URL = "https://connectsphere-backend-k1ss.onrender.com";
+const SERVER_URL = import.meta.env.VITE_SOCKET_URL;
 
 const PEER_CONFIG = {
   iceServers: [
